@@ -27,12 +27,12 @@ jobs:
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk NuggetMarks.apk
+        run: cp app/build/outputs/apk/release/app-release.apk browserwithbookmarklets.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NuggetMarks
-          path: NuggetMarks.apk
+          name: browserwithbookmarklets
+          path: browserwithbookmarklets.apk
 
       - name: Release (easy phone download)
         uses: softprops/action-gh-release@v2
@@ -40,4 +40,4 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: Nugget Marks build ${{ github.run_number }}
           make_latest: true
-          files: NuggetMarks.apk
+          files: browserwithbookmarklets.apk
