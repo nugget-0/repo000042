@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.nugget.bookmarkbrowser'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.nugget.bookmarkbrowser'
+        minSdk 24
+        targetSdk 34
+        // Each GitHub build gets a higher number so it installs over the old one
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+
+    signingConfigs {
+        nugget {
+            storeFile file('nugget.keystore')
+            storePassword 'nuggetbrowser'
+            keyAlias 'nugget'
+            keyPassword 'nuggetbrowser'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.nugget
+        }
+        debug {
+            signingConfig signingConfigs.nugget
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
